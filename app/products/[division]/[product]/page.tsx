@@ -137,7 +137,7 @@ export default async function ProductRoute({
         >
           {/* Back to current node */}
           <Link
-            href={`/?division=${productDetail.divisionId}`}
+            href={`/?hub=true&node=${encodeURIComponent(productDetail.divisionId)}`}
             style={{
               display: "inline-flex",
 
@@ -188,6 +188,27 @@ export default async function ProductRoute({
             Back to{" "}
             {productDetail.divisionName}{" "}
             Products
+          </Link>
+
+          <Link
+            href="/?hub=true"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: "11px 18px",
+              borderRadius: 999,
+              border: "1px solid rgba(103, 232, 249, 0.35)",
+              background: "rgba(2, 6, 23, 0.78)",
+              color: "#67e8f9",
+              textDecoration: "none",
+              fontSize: 12,
+              fontWeight: 800,
+              margin: "8px",
+            }}
+          >
+            ← Back to Ecosystem Hub
           </Link>
 
           {/* AURA ecosystem indicator */}
@@ -687,7 +708,7 @@ export default async function ProductRoute({
               </p>
 
               <Link
-                href={`/?division=${productDetail.divisionId}`}
+                href={`/?hub=true&node=${encodeURIComponent(productDetail.divisionId)}`}
                 style={{
                   display:
                     "inline-flex",
@@ -731,6 +752,27 @@ export default async function ProductRoute({
                 }{" "}
                 Products
               </Link>
+              <Link
+                href="/?hub=true"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 10,
+                  padding: "11px 18px",
+                  borderRadius: 999,
+                  border: "1px solid rgba(103, 232, 249, 0.35)",
+                  background: "rgba(2, 6, 23, 0.78)",
+                  color: "#67e8f9",
+                  textDecoration: "none",
+                  fontSize: 12,
+                  fontWeight: 800,
+                  margin: "8px",
+                }}
+              >
+                ← Back to Ecosystem Hub
+              </Link>
+
             </div>
           </section>
         </RevealSection>

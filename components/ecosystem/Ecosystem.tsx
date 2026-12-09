@@ -14,8 +14,6 @@ import AuraBrainStem from "@/components/animations/aura/AuraBrainStem";
 import AuraPortal from "@/components/animations/aura/AuraPortal";
 import type { AuraPhase } from "@/components/animations/aura/auraTypes";
 
-import Link from "next/link";
-
 import CenterLogo from "./CenterLogo";
 import ConnectionLines from "./ConnectionLines";
 import HUD from "./HUD";
@@ -79,6 +77,24 @@ export default function Ecosystem() {
     return () => {
       clearAuraTimers();
     };
+  }, [clearAuraTimers]);
+
+  // Restore the hub or a node directly when returning from a product.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("hub") !== "true") return;
+
+    const nodeId = params.get("node");
+    const validNode = ecosystemNodes.find((node) => node.id === nodeId);
+
+    clearAuraTimers();
+    sequenceStartedRef.current = true;
+    setSelected(validNode?.id ?? null);
+    setSelectedProduct(null);
+    setHovered(null);
+    setIsCenterHovered(false);
+    setAuraPhase("idle");
+    setActive(true);
   }, [clearAuraTimers]);
 
   const schedulePhase = useCallback(
@@ -150,7 +166,7 @@ export default function Ecosystem() {
   const collapseEcosystem = useCallback(() => {
     clearAuraTimers();
 
-    sequenceStartedRef.current = false;
+    sequenceStartedRef.current = true;
 
     setSelectedProduct(null);
     setSelected(null);
@@ -160,7 +176,7 @@ export default function Ecosystem() {
 
     setAuraPhase("idle");
 
-    setActive(false);
+    setActive(true);
   }, [clearAuraTimers]);
 
   const isAuraSequenceActive =
@@ -313,6 +329,28 @@ export default function Ecosystem() {
         }
         onCollapse={collapseEcosystem}
       />
+
+      {active && selectedNode && (
+        <button
+          type="button"
+          onClick={collapseEcosystem}
+          style={{
+            position: "absolute",
+            top: 24,
+            left: 24,
+            zIndex: 50,
+            padding: "10px 16px",
+            borderRadius: 8,
+            border: `1px solid ${accent}88`,
+            background: "#020617dd",
+            color: "#ffffff",
+            cursor: "pointer",
+            fontWeight: 700,
+          }}
+        >
+          ← Back to Ecosystem Hub
+        </button>
+      )}
 
       <div
         style={{
@@ -469,6 +507,7 @@ export default function Ecosystem() {
             radius={190}
             onSelect={(nodeId) => {
               setSelected(nodeId);
+              setSelectedProduct(null);
               setHovered(null);
             }}
             onHover={setHovered}
