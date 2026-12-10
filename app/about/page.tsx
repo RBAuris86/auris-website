@@ -49,9 +49,10 @@ const divisions = [
 export default function AboutPage() {
   return (
     <>
+          <meta name="business-profile-verification" content="uaN_qSRCs_m7hM8tCVI_zPqy75zdX5_LpI3n9P0OHCo"></meta>
+
       <Header />
 
-      <meta name="business-profile-verification" content="uaN_qSRCs_m7hM8tCVI_zPqy75zdX5_LpI3n9P0OHCo"></meta>
 
       <main
         style={{
